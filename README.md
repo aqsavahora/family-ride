@@ -1,4 +1,4 @@
-﻿\# Family Ride
+﻿# Family Ride
 
 
 
@@ -22,7 +22,7 @@ Family Ride focuses on a key challenge with child transportation: a ride should 
 
 - Interactive ride map with simulated driver location
 
-- Separate parent to child, parent to driver, and parent to trusted contact messaging
+- Separate parent-to-child, parent-to-driver, and parent-to-trusted-contact messaging
 
 - Emergency/SOS reporting
 
@@ -142,7 +142,7 @@ The parent and trusted contact also receive a \*\*private messaging channel\*\* 
 
 
 
-Trusted contacts cannot approve rides, change ride status, manage drivers, or access private parent to child and parent to driver conversations.
+Trusted contacts cannot approve rides, change ride status, manage drivers, or access private parent-to-child and parent-to-driver conversations.
 
 
 
@@ -166,39 +166,57 @@ Family Ride uses a checkpoint-based ride workflow:
 
 Ride Requested
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Child Confirms
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Parent Approves
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Driver Accepts
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Driver En Route
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Driver Arrives
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Child Picked Up
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Ride In Progress
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Child Dropped Off
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Ride Completed
 
@@ -234,15 +252,15 @@ The project was built around three main ideas:
 
 
 
-\*\*Confirmation\*\* â€” Both the child and parent participate in approving the ride.
+\*\*Confirmation\*\* - Both the child and parent participate in approving the ride.
 
 
 
-\*\*Visibility\*\* â€” Families can monitor ride progress, driver information, notifications, and location information.
+\*\*Visibility\*\* - Families can monitor ride progress, driver information, notifications, and location information.
 
 
 
-\*\*Communication\*\* â€” Parents can communicate separately with their child, driver, and trusted contacts throughout a ride.
+\*\*Communication\*\* - Parents can communicate separately with their child, driver, and trusted contacts throughout a ride.
 
 
 
@@ -304,7 +322,7 @@ The project was built around three main ideas:
 
 
 
-## Architecture â€” In Simple Terms
+## Architecture - In Simple Terms
 
 
 
@@ -316,11 +334,15 @@ Family Ride is divided into three main parts:
 
 React Frontend
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 Express REST API
 
-&#x20;     â†“
+&#x20;     |
+
+&#x20;     v
 
 PostgreSQL Database
 
@@ -548,21 +570,21 @@ Install:
 
 
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 
 
 ```bash
 
-git clone <repository-url>
+git clone https://github.com/aqsavahora/family-ride.git
 
-cd family-ride-app
+cd family-ride
 
 ```
 
 
 
-### 2. Create the PostgreSQL database
+### 2. Create the PostgreSQL Database
 
 
 
@@ -572,13 +594,13 @@ Create a database named:
 
 ```text
 
-family\_ride
+family_ride
 
 ```
 
 
 
-### 3. Configure the backend
+### 3. Configure the Backend
 
 
 
@@ -616,9 +638,9 @@ Example:
 
 ```env
 
-DATABASE\_URL=postgresql://postgres:YOUR\_PASSWORD@localhost:5432/family\_ride
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/family_ride
 
-JWT\_SECRET=YOUR\_SECRET
+JWT_SECRET=YOUR_SECRET
 
 ```
 
@@ -666,11 +688,11 @@ http://localhost:4000
 
 
 
-### 4. Start the frontend
+### 4. Start the Frontend
 
 
 
-Open another terminal:
+Open another terminal from the project's root directory:
 
 
 
@@ -764,53 +786,53 @@ Trusted contacts can be created through the parent's Trusted Circle invitation w
 
 ```text
 
-family-ride-app/
+family-ride/
 
-â”‚
+|
 
-â”œâ”€â”€ backend/
+|-- backend/
 
-â”‚   â”œâ”€â”€ db/
+|   |-- db/
 
-â”‚   â”‚   â”œâ”€â”€ schema.sql
+|   |   |-- schema.sql
 
-â”‚   â”‚   â”œâ”€â”€ migrate.js
+|   |   |-- migrate.js
 
-â”‚   â”‚   â”œâ”€â”€ seed.js
+|   |   |-- seed.js
 
-â”‚   â”‚   â””â”€â”€ pool.js
+|   |   `-- pool.js
 
-â”‚   â”œâ”€â”€ middleware/
+|   |-- middleware/
 
-â”‚   â”œâ”€â”€ routes/
+|   |-- routes/
 
-â”‚   â”œâ”€â”€ db.js
+|   |-- db.js
 
-â”‚   â””â”€â”€ server.js
+|   `-- server.js
 
-â”‚
+|
 
-â”œâ”€â”€ frontend/
+|-- frontend/
 
-â”‚   â””â”€â”€ src/
+|   `-- src/
 
-â”‚       â”œâ”€â”€ components/
+|       |-- components/
 
-â”‚       â”œâ”€â”€ App.jsx
+|       |-- App.jsx
 
-â”‚       â”œâ”€â”€ AuthContext.jsx
+|       |-- AuthContext.jsx
 
-â”‚       â””â”€â”€ api.js
+|       `-- api.js
 
-â”‚
+|
 
-â”œâ”€â”€ docs/
+|-- docs/
 
-â”‚   â””â”€â”€ screenshots/
+|   `-- screenshots/
 
-â”‚
+|
 
-â””â”€â”€ README.md
+`-- README.md
 
 ```
 
@@ -918,6 +940,6 @@ The project also introduced me to an important software engineering concept: dif
 
 
 
-The messaging system follows the same idea by separating parent to child, parent to driver, and parent to trusted contact conversations rather than placing every participant into one unrestricted chat.
+The messaging system follows the same idea by separating parent-to-child, parent-to-driver, and parent-to-trusted-contact conversations rather than placing every participant into one unrestricted chat.
 
 
